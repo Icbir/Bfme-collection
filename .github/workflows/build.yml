@@ -1,0 +1,35 @@
+# Builds everything from source on a clean GitHub Windows machine and uploads the binaries
+# (with their SHA-256) as an artifact, so anyone can compare them with the released files.
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer (Instalar.exe) and CrearIso.exe
+        shell: pwsh
+        run: |
+          ./installer/build.ps1
+          ./iso-builder/build.ps1
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+      - name: d3d9.dll and dinput8.dll (32-bit, like the games)
+        shell: cmd
+        run: |
+          mkdir out\BFME1 out\BFME2-RotWK-AotR
+          cd d3d9-bfme1
+          cl /nologo /O2 /MT /EHsc /LD d3d9proxy.cpp /Fe:..\out\BFME1\d3d9.dll /link /DEF:d3d9.def user32.lib winmm.lib || exit /b 1
+          cl /nologo /O2 /MT /LD dinput8_arranque.cpp /Fe:..\out\BFME1\dinput8.dll /link /DEF:dinput8.def user32.lib || exit /b 1
+          cd ..\d3d9-bfme2-rotwk-aotr
+          cl /nologo /O2 /MT /EHsc /LD d3d9proxy.cpp /Fe:..\out\BFME2-RotWK-AotR\d3d9.dll /link /DEF:d3d9.def user32.lib winmm.lib || exit /b 1
+      - name: Collect and hash
+        shell: pwsh
+        run: |
+          Copy-Item installer/bin/Instalar.exe, iso-builder/bin/CrearIso.exe out/
+          Get-ChildItem out -Recurse -Include *.exe, *.dll | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash)  $($_.Path.Substring((Resolve-Path out).Path.Length + 1))" } | Tee-Object out/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bfme-coleccion-binaries
+          path: out/

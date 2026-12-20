@@ -1,0 +1,28 @@
+COLECCIÓN LA BATALLA POR LA TIERRA MEDIA
+========================================
+
+Abrí Instalar.exe (pide permiso de administrador porque escribe el registro que buscan los juegos).
+
+Cada juego se instala por separado, con su versión fija:
+  - La Batalla por la Tierra Media ........ parche 2.22 (v7.0.22) de la comunidad
+  - La Batalla por la Tierra Media II ..... versión 1.06 original
+  - El Resurgir del Rey Brujo ............. parche 2.02 con el HD Edition (necesita el II instalado)
+  - Age of the Ring ....................... versión 10 independiente, con su propio instalador y sus propias copias
+    de los juegos que necesita; las mejoras y los textos en español se ponen al terminar
+Instalar o cambiar uno no toca la versión de los otros.
+
+En la ventana se elige qué mejoras lleva cada juego, con un comentario de qué hace cada una.
+Siempre se hace: claves de registro, modo de compatibilidad con Windows XP SP3, permiso en el firewall,
+accesos (escritorio y menú Inicio) y Options.ini con la resolución de la pantalla.
+
+Después de instalar queda un launcher en <carpeta de instalación>\Coleccion\Coleccion BFME.exe (acceso
+"Colección BFME"): jugar, prender o apagar mejoras, ajustar bfme_fix.ini y desinstalar. También aparece en
+Configuración > Aplicaciones como "Colección La Batalla por la Tierra Media".
+
+Las partidas guardadas, mapas y opciones quedan en %APPDATA%\My Battle for Middle-earth Files (y II / Rise of
+the Witch-king Files): desinstalar no las borra.
+
+AVISO: este disco trae los archivos de los juegos, que son de Electronic Arts (con copyright), además de los
+parches de la comunidad y SAGE-Unlocked (GPL-3, de TheeHorse). Es para uso personal: no lo compartas.
+Para publicar las mejoras se arma la versión "solo mejoras" (armar_iso_bfme.ps1 -SoloMejoras), que se
+instala sobre los juegos que ya tenga cada uno.

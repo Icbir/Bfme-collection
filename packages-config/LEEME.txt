@@ -1,0 +1,49 @@
+MEJORAS PARA LA BATALLA POR LA TIERRA MEDIA 1, 2 Y EL RESURGIR DEL REY BRUJO
+(English below)
+
+Cada carpeta es un paquete independiente. Se instala copiando su contenido en la carpeta del juego
+(la que tiene lotrbfme.exe / game.dat). Se desinstala borrando esos archivos.
+OJO: el All in One Launcher, al verificar los archivos, borra lo que no es del juego. Hasta que esto esté
+publicado como mejora del Taller, abrí el juego con su .exe directo.
+
+1) Pantalla ancha (menus sin estirar)  -  d3d9.dll + bfme_fix.ini
+   Para monitores 16:9, 21:9 o 32:9. Los menús y la barra del juego (hechos para 4:3) se ven con su forma
+   real y centrados, el mouse coincide con los botones, las franjas de fondo y oscurecidos llegan a los bordes
+   y el fondo 3D del menú no se estira. El 3D del juego ya usaba bien la pantalla ancha.
+   bfme_fix.ini: aspecto=4:3 (forma original) | 16:9 (como en un monitor 16:9) | no (desactivado).
+   No toca ningún archivo del juego: corrige en memoria al arrancar. Se registra en bfme_fix.log.
+   Versiones probadas: BFME1 parche 2.22 (lotrbfme.exe), BFME2 (game.dat de 11.313.184 bytes, 2025) y
+   RotWK 2.02 (game.dat). Si el .exe no es una de esas versiones, no hace nada (lo dice en bfme_fix.log).
+
+2) Texturas HD  -  un .big
+   Texturas del juego agrandadas 2x con Real-ESRGAN (IA). BFME1: 1505 texturas de hasta 512 px.
+   BFME2: 1852 de hasta 256 px (el juego es de 32 bits y con más se puede quedar sin memoria).
+   RotWK: 421 que el pack "HD Edition 2.02" no cubre (se complementa con él, no lo reemplaza).
+   No incluye la interfaz, los mapas de normales ni las texturas de color de equipo.
+
+3) Textos en español (BFME1 parche 2.22)  -  un .big
+   El parche 2.22 trae los textos en inglés. Este paquete devuelve la traducción del juego original
+   (7952 textos); lo que agregó el 2.22 y no existía en el original queda en inglés.
+
+4) Pantallas de carga 21x9  -  un .big
+   Pantalla de carga y de título en español sin estirar para monitores 21:9 (3440x1440): la imagen original
+   al centro y los costados con la misma imagen difuminada. Para otras proporciones hay que regenerarlas
+   (herramientas\bfme\pantallas_anchas.ps1 -Ancho -Alto -Lado 1024).
+
+60 fps: recomendamos SAGE-Unlocked (https://github.com/TheeHorse/SAGE-Unlocked, GPL-3, de otro autor).
+Soporta BFME2 1.06 y RotWK 2.02 (no BFME1). Convive con estos paquetes si se usa su dinput8.dll.
+
+Herramientas usadas para armar los paquetes: F:\gow2port\herramientas\bfme (big.py, bigpack.py,
+escalar_arbol.ps1, merge_str.py, pantallas_anchas.ps1, tga_como.ps1) y F:\gow2port\bfme_fix (d3d9.dll).
+
+-----------------------------------------------------------------------------------------------------------
+ENHANCEMENTS FOR THE BATTLE FOR MIDDLE-EARTH 1, 2 AND THE RISE OF THE WITCH-KING
+
+Each folder is a standalone pack: copy its contents into the game folder; delete the files to uninstall.
+1) Widescreen (d3d9.dll + bfme_fix.ini): 4:3 menus and HUD shown with correct proportions and centered,
+   mouse aligned, background strips extended to the screen edges, menu 3D background not stretched.
+   In-memory patch, no game files touched. Tested: BFME1 2.22, BFME2 (game.dat 11,313,184 bytes), RotWK 2.02.
+2) HD textures: 2x AI upscale (Real-ESRGAN) of the game's textures, packed in a .big.
+3) Spanish text for BFME1 patch 2.22.
+4) 21:9 loading screens (Spanish).
+For 60 fps use SAGE-Unlocked (separate project, BFME2 1.06 / RotWK 2.02).

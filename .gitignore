@@ -1,0 +1,11 @@
+bin/
+*.exe
+*.dll
+*.obj
+*.exp
+*.lib
+*.pdb
+*.log
+*.big
+*.iso
+__pycache__/
